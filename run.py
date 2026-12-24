@@ -21,7 +21,7 @@ H3 = "H3_Check_Recovery_at_Deadline"
 H4 = "H4_Delivery_Cases"
 SOURCE = ROOT / H2 / "source-server"
 OUTPUTS = {"run-history", H4 + "/runs", H2 + "/source-server/runs"}
-VERSION = "v1.0.2"
+VERSION = "v1.0.3"
 
 
 def digest(path):
