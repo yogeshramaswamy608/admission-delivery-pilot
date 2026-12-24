@@ -1,10 +1,12 @@
-# Admission delivery pilot v1.0.2
+# Admission delivery pilot v1.0.3
 
-**Project owner:** Yogesh Ramaswamy. Cite this package as *Admission delivery pilot*, v1.0.2, and include the ZIP digest with your results.
+**Project owner:** Yogesh Ramaswamy. Cite this package as *Admission delivery pilot*, v1.0.3, and include the ZIP digest with your results.
 
-**Implementation:** Built with an AI coding assistant under the owner's direction. [DECISIONS.md](DECISIONS.md) separates the owner's decisions from the assistant's work.
+**Who did what:** Yogesh Ramaswamy owns the project. He authorized each of the five stages (H1 to H5) separately, required the source to demonstrate replay of event 3 and a fresh patient search before any comparison, confirmed the clock and the score before the deadline test, approved the five delivery schedules and the expected results before testing, authorized all 45 trials, required disclosure of every failed or unverified trial, accepted the audited result, chose the Apache License 2.0 and decides each publication. [DECISIONS.md](DECISIONS.md) records each of his decisions with its date and its evidence.
 
-**Version:** v1.0.2 changes only documentation and version strings from v1.0.1, which added the license files. v1.0.1 (SHA-256 `ebba39b1aaf3e395e6c4d3f37a70d25d3ad1489f2628ecea084824e289946fd8`) passed a clean 45-trial live run on Nov 19, 2026 (matrix `20261120T011620Z-93884736`). v1.0.0 (SHA-256 `487524f7b2858c7131db1facb8750d8638fcffacf0aa98f2551147f6845babdd`) was the internally accepted baseline, and its H4 and H5 results were verified on v1.0.0. A result for v1.0.2 comes only from a run of v1.0.2, and the release notes give each published run beside the ZIP digest.
+**AI use.** Under the owner's direction, Claude, a large language model from Anthropic, proposed the detailed procedures and implemented the synthetic fixtures, the receiver setup and checks, the recovery logic, the controlled clock, the delivery schedules, the evidence audit, the packaging and the release tooling. It drafted this documentation and reviewed the package before each release.
+
+**Version:** v1.0.3 changes only documentation and version strings from v1.0.2: this file, DECISIONS.md and the release notes now state who did what in one form. v1.0.2 (SHA-256 `e58f8f7ef7f223d29a669302a8498c163492659d9cb1ba174acdba82a7c04b20`) passed a clean 45-trial run on a GitHub-hosted runner on Nov 23, 2026 (matrix `20261123T231826Z-e44c9713`). v1.0.1 (SHA-256 `ebba39b1aaf3e395e6c4d3f37a70d25d3ad1489f2628ecea084824e289946fd8`), which added the license files, passed a clean 45-trial live run on Nov 19, 2026 (matrix `20261120T011620Z-93884736`). v1.0.0 (SHA-256 `487524f7b2858c7131db1facb8750d8638fcffacf0aa98f2551147f6845babdd`) was the internally accepted baseline, and its H4 and H5 results were verified on v1.0.0. A result for v1.0.3 comes only from a run of v1.0.3, and the release notes give each published run beside the ZIP digest.
 
 **Historical H1 kit:** `H1_Validate_the_Receiver/local-wsl-v3/START_HERE.md` and `H1_RUN_REQUEST.txt` are the H1 kit files as accepted on Nov 19, 2026. Their status lines predate the H1 run. They stay unchanged because the H2 comparison checks the kit's manifest hash. This README governs.
 
@@ -16,9 +18,9 @@ Use a writable directory on a private Ubuntu 26.04 x86-64 test machine with Pyth
 
 On a cold machine the source setup downloads fhir-candle 2026.708.1348 from NuGet, ASP.NET Core 8.0.34 from Microsoft and Ubuntu's amd64 ICU 78.2-2ubuntu1 package. The receiver setup pulls digest-pinned eCRNow v4.0.4, PostgreSQL 15.20 and a Python test-client image from Docker Hub. The source data is included in the NuGet package. The runtime preparation script contains the download addresses and expected checksums. [Source runtime downloads](H2_Compare_Recovery/source-server/prepare_runtime.sh) · [Receiver and database configuration](H1_Validate_the_Receiver/local-wsl-v3/runtime/compose.json)
 
-1. Download the two release assets, `admission-delivery-pilot-v1.0.2.zip` and `admission-delivery-pilot-v1.0.2.zip.sha256`. GitHub's automatic "Source code" archives are different files and do not match the digest. Put both assets in an empty directory and open a terminal there. Check the digest with `sha256sum -c admission-delivery-pilot-v1.0.2.zip.sha256`. It must print `OK`.
-2. Extract it with `python3 -m zipfile -e admission-delivery-pilot-v1.0.2.zip .`.
-3. Enter the extracted directory with `cd admission-delivery-pilot-v1.0.2`.
+1. Download the two release assets, `admission-delivery-pilot-v1.0.3.zip` and `admission-delivery-pilot-v1.0.3.zip.sha256`. GitHub's automatic "Source code" archives are different files and do not match the digest. Put both assets in an empty directory and open a terminal there. Check the digest with `sha256sum -c admission-delivery-pilot-v1.0.3.zip.sha256`. It must print `OK`.
+2. Extract it with `python3 -m zipfile -e admission-delivery-pilot-v1.0.3.zip .`.
+3. Enter the extracted directory with `cd admission-delivery-pilot-v1.0.3`.
 4. Check the distribution and fixed inputs with `python3 -B run.py --verify`. The optional `python3 -B run.py --test` runs offline controls, including all 15 case/mode combinations in memory. Both checks work without Docker. A successful check exits zero.
 5. Run `python3 -B run.py`. Keep the terminal and machine awake until the launcher exits. It checks the package, starts a fresh test source, runs the matrix and audits the raw evidence. The accepted H4 matrix took 20 minutes 45 seconds on its original host. Allow additional time for a cold download and setup.
 
@@ -56,7 +58,7 @@ Open the audit JSON. A complete passing matrix has `counts.PASS` equal to 45, 45
 | `late-replay-r1` | PASS / PASS | 1 | 1 | 422 |
 | `reordered-search-r1` | PASS / PASS | 1 | 1 | 200 |
 
-To re-score a run from its evidence without Docker or network access, use the package's second program. In a directory that holds the extracted package and the run's trial archive `H4-<run-id>.zip`, extract the archive into a folder named after the run with `python3 -m zipfile -e H4-<run-id>.zip <run-id>`, then run `python3 -B admission-delivery-pilot-v1.0.2/H4_Delivery_Cases/audit_h4.py <run-id> --output rescore.json`. The program refuses an output path inside the run folder. It exits zero only when no trial is flagged and there is no global finding, and `rescore.json` has the same fields as the run's `H4-<run-id>-audit.json`, so the two can be compared directly.
+To re-score a run from its evidence without Docker or network access, use the package's second program. In a directory that holds the extracted package and the run's trial archive `H4-<run-id>.zip`, extract the archive into a folder named after the run with `python3 -m zipfile -e H4-<run-id>.zip <run-id>`, then run `python3 -B admission-delivery-pilot-v1.0.3/H4_Delivery_Cases/audit_h4.py <run-id> --output rescore.json`. The program refuses an output path inside the run folder. It exits zero only when no trial is flagged and there is no global finding, and `rescore.json` has the same fields as the run's `H4-<run-id>-audit.json`, so the two can be compared directly.
 
 For a flagged trial, open `<run-id>/trials/<case>/r<repetition>/<mode>/score.json` and `clock.jsonl`. The snapshot receipts name their exact raw files under `receiver/`. Review `delivery/` for the scheduled original and `recovery/` for any runtime source read and forwarded notice. The scorer may perform its own reference read under `scoring/`. A readable, correctly timed mismatch is a failure. Unreadable evidence or uncertain timing is unverified. A run that stops early must account for the trials it never reached.
 

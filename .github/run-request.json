@@ -1,7 +1,7 @@
 {
-  "tag": "v1.0.2",
-  "title": "Admission delivery pilot v1.0.2",
-  "expected_zip_sha256": "e58f8f7ef7f223d29a669302a8498c163492659d9cb1ba174acdba82a7c04b20",
+  "tag": "v1.0.3",
+  "title": "Admission delivery pilot v1.0.3",
+  "expected_zip_sha256": "3447e9ef4231d1f0667b405e2855556d1f5f80becb6e7d04971bc0e503cda37a",
   "prerelease": false,
-  "purpose": "Clean run of the v1.0.2 release assets on a GitHub-hosted runner."
+  "purpose": "Clean run of the v1.0.3 release assets on a GitHub-hosted runner."
 }
